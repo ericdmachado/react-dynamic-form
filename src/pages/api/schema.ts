@@ -6,11 +6,21 @@ export const GET: APIRoute = async () => {
       title: "Dynamic Form Schema",
       description: "A schema for generating dynamic forms",
       type: "object",
-      required: ["name", "colors"],
+      required: ["name", "email", "colors"],
       properties: {
         name: {
           type: "string",
           title: "Nome",
+        },
+        rating: {
+          type: "integer",
+          minimum: 0,
+          maximum: 5,
+        },
+        email: {
+          type: "string",
+          format: "email",
+          title: "E-mail",
         },
         colors: {
           type: "array",
@@ -27,7 +37,6 @@ export const GET: APIRoute = async () => {
                 title: "id",
               },
             },
-            required: ["cor", "id"],
           },
         },
         tags: {

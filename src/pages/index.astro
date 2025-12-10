@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/layout.astro';
-import { FormRender } from '@/components';
+import { DynamicFormView } from '@/views';
 
 const API_URL = `${Astro.url.protocol}//${Astro.url.hostname}:${Astro.url.port}`;
 
@@ -15,7 +15,7 @@ const schemaData = await fetch(`${API_URL}/api/schema`).then((res) =>
 			<h3 class="text-md border-b pb-2 mb-2">Schema</h3>
 			<pre class="text-xs">{JSON.stringify(schemaData, null, 2)}</pre>
 		</div>
-		<FormRender schema={schemaData} client:load />
+		<DynamicFormView schema={schemaData} client:load />
 	</div>
 </Layout>
 

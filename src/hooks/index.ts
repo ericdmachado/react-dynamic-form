@@ -1,1 +1,1 @@
-export * from "./use.fetch.data.hook";
+export * from "./useFetchData";

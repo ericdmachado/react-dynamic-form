@@ -1,1 +1,1 @@
-export * from "./fetch.data.service";
+export * from "./api";

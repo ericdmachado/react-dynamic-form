@@ -66,3 +66,5 @@ export function Fieldset({
     </Field>
   );
 }
+
+Fieldset.displayName = "Fieldset";
