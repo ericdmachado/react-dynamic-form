@@ -74,6 +74,7 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --scrollbar-width: 8px;
 }
 
 .dark {
@@ -136,4 +137,28 @@ button,
 
 :disabled {
   cursor: default;
+}
+
+/* scrollbar global */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

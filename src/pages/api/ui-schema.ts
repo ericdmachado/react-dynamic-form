@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 export const GET: APIRoute = async () => {
   return new Response(
     JSON.stringify({
+      "ui:order": ["name", "email", "rating", "tags", "colors"],
       name: {
         "ui:widget": "text",
         "ui:placeholder": "Enter your name",
@@ -15,7 +16,7 @@ export const GET: APIRoute = async () => {
         },
       },
       rating: {
-        "ui:widget": "number",
+        "ui:widget": "text",
         "ui:placeholder": "Vote from 0 to 5",
       },
       email: {
@@ -31,6 +32,18 @@ export const GET: APIRoute = async () => {
         },
       },
       colors: {
+        "ui:widget": "checkboxes",
+        "ui:placeholder": "Select a color",
+        "ui:help": "Choose your favorite color",
+        "ui:options": {
+          className: "bg-red-200 flex-col gap-4",
+          errorMessages: {
+            required: "Color is required",
+            invalid: "Invalid name provided",
+          },
+        },
+      },
+      choices: {
         "ui:widget": "select",
         "ui:placeholder": "Select a color",
         "ui:help": "Choose your favorite color",

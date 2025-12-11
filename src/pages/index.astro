@@ -12,7 +12,7 @@ const schemaData = await fetch(`${API_URL}/api/schema`).then((res) =>
 <Layout>
 	<div class="grid grid-cols-3 h-screen">
 		<div class="bg-slate-700 h-full p-4">
-			<h3 class="text-md border-b pb-2 mb-2">Schema</h3>
+			<h3 class="text-md border-b pb-2 mb-2">JSON Schema</h3>
 			<pre class="text-xs">{JSON.stringify(schemaData, null, 2)}</pre>
 		</div>
 		<DynamicFormView schema={schemaData} client:load />

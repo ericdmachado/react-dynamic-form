@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import { fetchData } from "@/services";
 
 export function useFetchData(endpoint: string) {
-  const [data, setData] = useState<any>(null);
+  const [values, setValues] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     fetchData(endpoint)
-      .then(setData)
+      .then(setValues)
       .finally(() => {
         setLoading(false);
       });
   }, []);
 
-  return { data, loading };
+  return { values, loading };
 }

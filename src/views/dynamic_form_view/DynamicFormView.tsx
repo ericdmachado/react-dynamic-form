@@ -1,4 +1,4 @@
-import { Preview, FormEngine } from "@/components";
+import { Preview, FormEngine, Rating } from "@/components";
 import { useFetchData } from "@/hooks";
 import { Form } from "@/components";
 import { useState } from "react";
@@ -9,9 +9,12 @@ interface DynamicFormViewProps {
 }
 
 export function DynamicFormView({ schema }: DynamicFormViewProps) {
+  const [savedData, setSavedData] = useState<any>(null);
+  const [rating, setRating] = useState(0);
+
   const formData = useFetchData("api/data");
   const uiSchema = useFetchData("api/ui-schema");
-  const [savedData, setSavedData] = useState<any>(null);
+
   const isLoading = formData.loading || uiSchema.loading;
 
   return (
@@ -22,11 +25,13 @@ export function DynamicFormView({ schema }: DynamicFormViewProps) {
         {!isLoading && (
           <FormEngine
             schema={schema}
-            uiSchema={uiSchema.data}
-            data={formData.data}
+            uiSchema={uiSchema.values}
+            data={formData.values}
             onSubmit={(model) => setSavedData(model)}
+            onChange={(model) => console.info(model)}
           >
             <div className="w-full flex justify-end mt-4 px-3 gap-2">
+              <Rating value={rating} onChange={(val) => setRating(val)} />
               <Button type="reset" variant="ghost">
                 Cancel
               </Button>
@@ -40,7 +45,7 @@ export function DynamicFormView({ schema }: DynamicFormViewProps) {
           <h3 className="text-md border-b pb-2 mb-2">Initial Form Data</h3>
           {formData.loading && <Preview.Skeleton />}
           {!formData.loading && (
-            <Preview.Data data={{ formData: formData.data }} />
+            <Preview.Data data={{ formData: formData.values }} />
           )}
         </div>
         <div className="flex-1">

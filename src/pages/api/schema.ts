@@ -10,7 +10,6 @@ export const GET: APIRoute = async () => {
       properties: {
         name: {
           type: "string",
-          title: "Nome",
         },
         rating: {
           type: "integer",
@@ -20,31 +19,60 @@ export const GET: APIRoute = async () => {
         email: {
           type: "string",
           format: "email",
-          title: "E-mail",
         },
         colors: {
-          type: "array",
-          title: "Cores",
-          items: {
-            type: "object",
-            properties: {
-              cor: {
-                type: "string",
-                title: "Cor",
-              },
-              id: {
-                type: "string",
-                title: "id",
-              },
+          type: "string",
+          enum: [
+            {
+              id: 1,
+              cor: "red",
             },
-          },
+            {
+              id: 2,
+              cor: "green",
+            },
+            {
+              id: 3,
+              cor: "blue",
+            },
+            {
+              id: 4,
+              cor: "yellow",
+            },
+          ],
+        },
+        choices: {
+          type: "string",
+          enum: [
+            {
+              id: 1,
+              label: "Option 1",
+              value: "option-1",
+            },
+            {
+              id: 2,
+              label: "Option 2",
+              value: "option-2",
+            },
+            {
+              id: 3,
+              label: "Option 3",
+              value: "option-3",
+            },
+            {
+              id: 4,
+              label: "Option 4",
+              value: "option-4",
+            },
+          ],
         },
         tags: {
           type: "array",
-          title: "Tags",
           items: {
             type: "string",
+            enum: ["website", "database"],
           },
+          uniqueItems: true,
         },
       },
     }),

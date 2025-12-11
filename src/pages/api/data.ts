@@ -4,6 +4,8 @@ export const GET: APIRoute = async () => {
   return new Response(
     JSON.stringify({
       name: "Jose",
+      email: "jose.pereira@ymail.com",
+      rating: 4,
       colors: [
         {
           cor: "verde",

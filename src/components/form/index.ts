@@ -1,7 +1,11 @@
-import { Fieldset } from "./fieldset";
+import { FieldSet } from "./fieldset";
 import { Skeleton } from "./skeleton";
+import { Select } from "./select";
+import { Checkboxes } from "./checkboxes";
 
 export const Form = {
-  Fieldset,
+  FieldSet,
   Skeleton,
+  Select,
+  Checkboxes,
 };
