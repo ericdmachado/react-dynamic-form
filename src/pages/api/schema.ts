@@ -6,7 +6,7 @@ export const GET: APIRoute = async () => {
       title: "Dynamic Form Schema",
       description: "A schema for generating dynamic forms",
       type: "object",
-      required: ["name", "email", "colors"],
+      required: ["name", "email"],
       properties: {
         name: {
           type: "string",
@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
           title: "Cores",
           items: {
             type: "string",
-            enumNames: ["verde", "azul", "vermelho", "amarelo"],
+            enumNames: ["Verde", "Azul", "Vermelho", "Amarelo"],
             enum: [
               {
                 cor: "verde",
@@ -63,7 +63,7 @@ export const GET: APIRoute = async () => {
             enum: ["website", "database"],
             enumNames: ["WebSite", "DataBase"],
           },
-          uniqueItems: true, //select ou multi-select
+          uniqueItems: true, //select ou multi-select N.I.
         },
       },
     }),

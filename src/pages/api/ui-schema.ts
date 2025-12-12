@@ -1,6 +1,17 @@
 import type { APIRoute } from "astro";
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
+  const url = new URL(request.url);
+  const rating = url.searchParams.get("rating");
+  const uiSchema = url.searchParams.get("ui-schema");
+
+  if (uiSchema === "none") {
+    return new Response(JSON.stringify({}), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   return new Response(
     JSON.stringify({
       "ui:order": ["name", "email", "rating", "tags", "*", "colors"],
@@ -17,7 +28,7 @@ export const GET: APIRoute = async () => {
         },
       },
       rating: {
-        "ui:widget": "rating",
+        "ui:widget": rating === "custom" ? "rating" : "text",
         "ui:label": "Rating",
         "ui:placeholder": "Vote from 0 to 5",
       },

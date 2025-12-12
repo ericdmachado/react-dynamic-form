@@ -7,6 +7,8 @@ const API_URL = `${Astro.url.protocol}//${Astro.url.hostname}:${Astro.url.port}`
 const schemaData = await fetch(`${API_URL}/api/schema`).then((res) =>
 	res.json()
 );
+
+const queryParams: Record<string, string> = Object.fromEntries(Astro.url.searchParams);
 ---
 
 <Layout>
@@ -15,7 +17,7 @@ const schemaData = await fetch(`${API_URL}/api/schema`).then((res) =>
 			<h3 class="text-md border-b pb-2 mb-2">JSON Schema</h3>
 			<pre class="text-xs">{JSON.stringify(schemaData, null, 2)}</pre>
 		</div>
-		<DynamicFormView schema={schemaData} client:load />
+		<DynamicFormView schema={schemaData} queryParams={queryParams} client:load />
 	</div>
 </Layout>
 

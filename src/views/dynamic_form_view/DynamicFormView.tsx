@@ -1,17 +1,25 @@
-import { Preview, FormEngine, Rating } from "@/components";
-import { useMemo, useState } from "react";
+import { Preview, FormEngine } from "@/components";
 import { useFetchData } from "@/hooks";
 import { Form } from "@/components";
+import { useState } from "react";
 import { Button } from "@/ui";
 
 interface DynamicFormViewProps {
   schema: any;
+  queryParams?: Record<string, string>;
 }
 
-export function DynamicFormView({ schema }: DynamicFormViewProps) {
+export function DynamicFormView({ schema, queryParams }: DynamicFormViewProps) {
   const [savedData, setSavedData] = useState<any>(null);
+
+  //return <pre>{JSON.stringify({ rating: queryParams?.rating })}</pre>;
+
   const formData = useFetchData("api/data");
-  const uiSchema = useFetchData("api/ui-schema");
+  const uiSchema = useFetchData(
+    `api/ui-schema?rating=${queryParams?.rating || ""}&ui-schema=${
+      queryParams?.["ui-schema"] || ""
+    }`
+  );
 
   const isLoading = !!(formData?.loading || uiSchema?.loading);
 
@@ -34,7 +42,6 @@ export function DynamicFormView({ schema }: DynamicFormViewProps) {
             onChange={(model) => console.info(model)}
           >
             <div className="w-full flex justify-end mt-4 px-3 gap-2">
-              {/*<Rating value={rating} onChange={(val) => setRating(val)} />*/}
               <Button type="reset" variant="ghost">
                 Cancel
               </Button>

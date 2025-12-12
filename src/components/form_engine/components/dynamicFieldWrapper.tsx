@@ -30,7 +30,7 @@ export function DynamicFieldWrapper({
   control,
 }: DynamicFieldWrapperProps) {
   const uiFieldType =
-    props.type.match(/integer/) && uiProps?.["ui:widget"] === "text"
+    props.type === "integer" && uiProps?.["ui:widget"] === "text"
       ? "number"
       : uiProps?.["ui:widget"] || "text";
   const FieldComponent =
