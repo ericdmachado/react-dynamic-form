@@ -8,9 +8,10 @@ const schemaData = await fetch(`${API_URL}/api/schema`).then((res) =>
 	res.json()
 );
 
-const queryParams: Record<string, string> = Object.fromEntries(Astro.url.searchParams);
+const queryParams: Record<string, string> = Object.fromEntries(
+	Astro.url.searchParams
+);
 ---
-
 <Layout>
 	<div class="grid grid-cols-4 h-screen overflow-hidden">
 		<div class="bg-slate-700 h-screen p-4 overflow-auto">
@@ -20,4 +21,3 @@ const queryParams: Record<string, string> = Object.fromEntries(Astro.url.searchP
 		<DynamicFormView schema={schemaData} queryParams={queryParams} client:load />
 	</div>
 </Layout>
-
