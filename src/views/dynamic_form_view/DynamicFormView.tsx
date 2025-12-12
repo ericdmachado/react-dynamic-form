@@ -1,7 +1,7 @@
 import { Preview, FormEngine, Rating } from "@/components";
+import { useMemo, useState } from "react";
 import { useFetchData } from "@/hooks";
 import { Form } from "@/components";
-import { useState } from "react";
 import { Button } from "@/ui";
 
 interface DynamicFormViewProps {
@@ -10,16 +10,19 @@ interface DynamicFormViewProps {
 
 export function DynamicFormView({ schema }: DynamicFormViewProps) {
   const [savedData, setSavedData] = useState<any>(null);
-  const [rating, setRating] = useState(0);
-
   const formData = useFetchData("api/data");
   const uiSchema = useFetchData("api/ui-schema");
 
-  const isLoading = formData.loading || uiSchema.loading;
+  const isLoading = !!(formData?.loading || uiSchema?.loading);
 
   return (
     <>
-      <div className="bg-slate-800 h-full p-4">
+      <div className="bg-slate-800 h-screen p-4 w-full overflow-auto">
+        <h3 className="text-md border-b pb-2 mb-2">JSON Ui Schema</h3>
+        {formData.loading && <Preview.Skeleton />}
+        {!formData.loading && <Preview.Data data={uiSchema.values} />}
+      </div>
+      <div className="bg-slate-900 h-screen p-4 w-full overflow-auto">
         <h3 className="text-md border-b pb-2 mb-2">{schema?.title} - Form</h3>
         {isLoading && <Form.Skeleton />}
         {!isLoading && (
@@ -31,7 +34,7 @@ export function DynamicFormView({ schema }: DynamicFormViewProps) {
             onChange={(model) => console.info(model)}
           >
             <div className="w-full flex justify-end mt-4 px-3 gap-2">
-              <Rating value={rating} onChange={(val) => setRating(val)} />
+              {/*<Rating value={rating} onChange={(val) => setRating(val)} />*/}
               <Button type="reset" variant="ghost">
                 Cancel
               </Button>
@@ -40,7 +43,7 @@ export function DynamicFormView({ schema }: DynamicFormViewProps) {
           </FormEngine>
         )}
       </div>
-      <div className="flex flex-col bg-slate-900 h-full p-4">
+      <div className="flex flex-col h-screen p-4 overflow-auto">
         <div className="flex-1">
           <h3 className="text-md border-b pb-2 mb-2">Initial Form Data</h3>
           {formData.loading && <Preview.Skeleton />}

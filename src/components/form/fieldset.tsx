@@ -1,7 +1,14 @@
+import {
+  Button,
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  Input,
+} from "@/ui";
+import { CircleMinus, CirclePlus } from "lucide-react";
+import { isValidElement, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { Field, FieldDescription, FieldError, FieldLabel, Input } from "@/ui";
-import { isValidElement, useId } from "react";
-
 export interface FieldProps {
   label?: string;
   error?: string;
@@ -21,6 +28,9 @@ export interface FieldProps {
   readOnly?: boolean;
   children?: React.ReactNode;
   className?: string;
+  min?: number;
+  max?: number;
+  step?: number;
 }
 
 export function FieldSet({
@@ -41,9 +51,43 @@ export function FieldSet({
   children,
   onChange,
   onBlur,
+  min,
+  max,
+  step = 1,
 }: FieldProps) {
-  const fieldId = id || name || useId();
+  const fieldId = id || name;
   const isControlled = value !== undefined;
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const onStepChange = (action: "stepUp" | "stepDown", e: React.MouseEvent) => {
+    e.preventDefault();
+    if (inputRef.current) {
+      inputRef.current[action]();
+      inputRef.current?.focus();
+      const event = new Event("input", { bubbles: true });
+      inputRef.current.dispatchEvent(event);
+    }
+  };
+
+  const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+
+    let parsedValue: number | null = null;
+
+    if (type === "number" && String(raw).match(/^-?\d*\.?\d*$/)) {
+      const parsed = parseFloat(raw);
+      parsedValue = isNaN(parsed) ? null : parsed;
+    }
+
+    onChange?.({
+      ...e,
+      target: {
+        ...e.target,
+        value: raw,
+        parsedValue,
+      },
+    } as any);
+  };
 
   return (
     <Field data-invalid={invalid} className={cn("gap-1", className)}>
@@ -53,23 +97,49 @@ export function FieldSet({
           {required ? <span className="text-red-400">*</span> : ""}
         </FieldLabel>
       )}
-      {type.match(/text|email|password|number/) &&
-        !isValidElement(children) && (
-          <Input
-            id={fieldId}
-            placeholder={placeholder}
-            required={required}
-            aria-invalid={invalid}
-            defaultValue={defaultValue}
-            className="px-3 m-0"
-            type={type}
-            disabled={disabled}
-            readOnly={readOnly}
-            {...(isControlled
-              ? { value, onChange, onBlur }
-              : { defaultValue, onChange, onBlur })}
-          />
+      <div className="flex items-center gap-0">
+        {type.match(/text|email|password|number/) &&
+          !isValidElement(children) && (
+            <Input
+              id={fieldId}
+              name={fieldId}
+              placeholder={placeholder}
+              required={required}
+              aria-invalid={invalid}
+              className="px-3 m-0"
+              type={type}
+              autoComplete="off"
+              disabled={disabled}
+              readOnly={readOnly}
+              ref={inputRef}
+              min={type === "number" ? min : undefined}
+              max={type === "number" ? max : undefined}
+              step={type === "number" ? step : undefined}
+              {...(isControlled
+                ? { value, onChange: onChangeHandler, onBlur }
+                : { defaultValue, onChange: onChangeHandler, onBlur })}
+            />
+          )}
+
+        {type === "number" && !isValidElement(children) && (
+          <>
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={(e) => onStepChange("stepDown", e)}
+            >
+              <CircleMinus />
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={(e) => onStepChange("stepUp", e)}
+            >
+              <CirclePlus />
+            </Button>
+          </>
         )}
+      </div>
       {isValidElement(children) ? children : null}
       {errorText && invalid && (
         <FieldError className="px-3 m-0 text-xs">{errorText}</FieldError>

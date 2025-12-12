@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { FieldProps } from "./fieldset";
 import { FieldSet } from "./fieldset";
 import {
@@ -13,19 +14,42 @@ export interface FieldSelectProps extends FieldProps {
 }
 
 export function Select({
+  id,
+  name,
   defaultValue,
   placeholder,
   label,
   options,
   invalid = false,
+  onChange,
+  errorText,
+  helperText,
   disabled = false,
 }: FieldSelectProps) {
+  const fieldId = id || name || useId();
+
   return (
-    <FieldSet label={label} invalid={invalid}>
+    <FieldSet
+      label={label}
+      invalid={invalid}
+      errorText={errorText}
+      helperText={helperText}
+      name={fieldId}
+    >
       <BaseSelect
-        defaultValue={defaultValue}
+        name={fieldId}
+        value={defaultValue}
         aria-invalid={invalid}
         disabled={disabled}
+        onValueChange={(value) => {
+          const newValue = String(value).match(/^\d+$/) ? Number(value) : value;
+          onChange?.({
+            target: {
+              name: fieldId,
+              value: newValue,
+            },
+          } as any);
+        }}
       >
         <SelectTrigger className="w-full">
           <SelectValue placeholder={placeholder} />

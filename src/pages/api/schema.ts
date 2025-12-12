@@ -10,69 +10,60 @@ export const GET: APIRoute = async () => {
       properties: {
         name: {
           type: "string",
+          title: "Nome",
         },
         rating: {
           type: "integer",
+          title: "Classificação",
           minimum: 0,
           maximum: 5,
         },
         email: {
           type: "string",
           format: "email",
+          title: "E-mail",
         },
         colors: {
-          type: "string",
-          enum: [
-            {
-              id: 1,
-              cor: "red",
-            },
-            {
-              id: 2,
-              cor: "green",
-            },
-            {
-              id: 3,
-              cor: "blue",
-            },
-            {
-              id: 4,
-              cor: "yellow",
-            },
-          ],
+          type: "array",
+          title: "Cores",
+          items: {
+            type: "string",
+            enumNames: ["verde", "azul", "vermelho", "amarelo"],
+            enum: [
+              {
+                cor: "verde",
+                id: 1,
+              },
+              {
+                cor: "azul",
+                id: 2,
+              },
+              {
+                cor: "vermelho",
+                id: 3,
+              },
+              {
+                cor: "amarelo",
+                id: 4,
+              },
+            ],
+          },
         },
         choices: {
-          type: "string",
-          enum: [
-            {
-              id: 1,
-              label: "Option 1",
-              value: "option-1",
-            },
-            {
-              id: 2,
-              label: "Option 2",
-              value: "option-2",
-            },
-            {
-              id: 3,
-              label: "Option 3",
-              value: "option-3",
-            },
-            {
-              id: 4,
-              label: "Option 4",
-              value: "option-4",
-            },
-          ],
+          type: "integer",
+          title: "Choices",
+          enum: [1, 2, 3],
+          enumNames: ["Option 1", "Option 2", "Option 3"],
         },
         tags: {
           type: "array",
+          title: "Tags",
           items: {
             type: "string",
             enum: ["website", "database"],
+            enumNames: ["WebSite", "DataBase"],
           },
-          uniqueItems: true,
+          uniqueItems: true, //select ou multi-select
         },
       },
     }),

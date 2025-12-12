@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
           id: 2,
         },
       ],
+      choices: 1,
       tags: ["website", "database"],
     }),
     {

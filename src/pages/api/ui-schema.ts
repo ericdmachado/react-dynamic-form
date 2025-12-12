@@ -3,9 +3,10 @@ import type { APIRoute } from "astro";
 export const GET: APIRoute = async () => {
   return new Response(
     JSON.stringify({
-      "ui:order": ["name", "email", "rating", "tags", "colors"],
+      "ui:order": ["name", "email", "rating", "tags", "*", "colors"],
       name: {
         "ui:widget": "text",
+        "ui:label": "Name",
         "ui:placeholder": "Enter your name",
         "ui:help": "This is your full name",
         "ui:options": {
@@ -16,46 +17,54 @@ export const GET: APIRoute = async () => {
         },
       },
       rating: {
-        "ui:widget": "text",
+        "ui:widget": "rating",
+        "ui:label": "Rating",
         "ui:placeholder": "Vote from 0 to 5",
       },
       email: {
         "ui:widget": "email",
+        "ui:label": "E-mail Address",
         "ui:placeholder": "Enter your e-mail",
         "ui:help": "We will send you confirmations in this email.",
         "ui:options": {
           errorMessages: {
-            required: "Email is required",
-            format: "Enter a valid email.",
-            invalid: "Invalid email provided",
+            required: "E-mail is required",
+            invalid: "Invalid e-mail provided",
           },
         },
       },
       colors: {
         "ui:widget": "checkboxes",
+        "ui:label": "Colors",
         "ui:placeholder": "Select a color",
         "ui:help": "Choose your favorite color",
         "ui:options": {
-          className: "bg-red-200 flex-col gap-4",
+          className: "bg-purple-900/30 flex-col gap-0",
           errorMessages: {
             required: "Color is required",
-            invalid: "Invalid name provided",
+            invalid: "Invalid color provided",
           },
         },
       },
       choices: {
         "ui:widget": "select",
-        "ui:placeholder": "Select a color",
-        "ui:help": "Choose your favorite color",
+        "ui:label": "Choices",
+        "ui:placeholder": "Select an option",
+        "ui:help": "Choose an option",
         "ui:options": {
+          className: "bg-purple-900/30 flex-col gap-0",
           errorMessages: {
-            required: "Color is required",
-            invalid: "Invalid name provided",
+            required: "An option is required",
+            invalid: "Invalid option provided",
           },
         },
       },
       tags: {
         "ui:widget": "checkboxes",
+        "ui:label": "Tags",
+        "ui:options": {
+          className: "bg-purple-900/30 flex-col md:flex-row gap-0 md:gap-4",
+        },
       },
     }),
     {
