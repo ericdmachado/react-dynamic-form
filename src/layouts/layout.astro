@@ -1,6 +1,8 @@
 ---
 import PostHog from '@/components/posthog.astro';
 import '@/ui/styles/globals.css';
+
+const isDev = import.meta.env.DEV;
 ---
 
 <html lang="pt-BR" class="dark">
@@ -9,7 +11,7 @@ import '@/ui/styles/globals.css';
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>React Dynamic Form</title>
-		<PostHog />
+		{!isDev && <PostHog />}
 	</head>
 	<body>
 		<slot />
